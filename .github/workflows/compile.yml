@@ -1,8 +1,6 @@
 name: Compile Protheus
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -19,6 +17,10 @@ jobs:
           USER_NAME: ${{ secrets.PROTHEUS_USER }}
           PASSWORD: ${{ secrets.PROTHEUS_PASS }}
         run: |
+          if [ ! -f ./bin/advpls ]; then
+            echo '::error::CLI oficial do Protheus indisponível em bin/advpls. Provisione a CLI no runner antes de executar.'
+            exit 1
+          fi
           chmod +x ./bin/advpls
           
           # Diagnóstico de rede: Testar se o IP:Porta está acessível (Firewall?)
@@ -45,9 +47,4 @@ jobs:
           echo "--- DEBUG: STATUS ---"
           ls -l $(pwd)/compile_script_ansi.ini
           
-          # Executar compilação (Log sempre visível no console)
-          echo "==== INICIANDO COMPILACAO ===="
-          ./bin/advpls cli "$(pwd)/compile_script_ansi.ini" --log-file advpls.log || echo "Aviso: advpls encerrou com erro (Veja log abaixo)."
-          
-          echo "==== LOG DE EXECUÇÃO (advpls.log) ===="
-          [ -f advpls.log ] && cat advpls.log || echo "Erro: Arquivo advpls.log não foi gerado."
+          ./bin/advpls cli "$(pwd)/compile_script_ansi.ini" --log-file advpls.log
