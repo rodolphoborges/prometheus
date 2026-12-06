@@ -41,7 +41,7 @@ Adicione os seguintes segredos nas configurações do seu repositório GitHub (S
 | `PROTHEUS_PASS` | Senha (Padrão Docker: `msadm`) | `********` |
 
 ## 🧪 Testando a Conexão
-Para validar sua configuração, adicione um novo arquivo na pasta `src/` e faça o push. O GitHub Actions irá processar a compilação automaticamente e fornecerá um log detalhado.
+A compilação por push está pausada. O workflow `Compile Protheus` tem disparo manual em **Actions** e requer a CLI oficial `advpls` em `bin/advpls` no ambiente do job. O checkout do GitHub Actions não fornece esse binário. Provisione a CLI no runner conforme a licença da TOTVS antes de iniciar uma compilação. O job retorna erro se a CLI estiver ausente ou se o compilador falhar.
 
 ---
 Desenvolvido com foco em alta performance e escalabilidade para ecossistemas TOTVS.
