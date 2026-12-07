@@ -20,7 +20,7 @@ O **PROMETHEUS** é um framework profissional para automação de CI/CD em ambie
 ## 📁 Estrutura do Projeto
 
 - `src/`: Fontes do projeto (.prw, .tlpp, .prg).
-- `includes/`: Arquivos de cabeçalho (.ch).
+- `includes/`: cabeçalhos `.ch`. Os oficiais da TOTVS não são versionados: veja `includes/README.md`.
 - `bin/`: (vazio no git) coloque aqui localmente o `advpls`/TDS-CLI obtido nos canais oficiais TOTVS. Nunca commite binários.
 - `.github/workflows/`: Definições da automação GitHub Actions.
 

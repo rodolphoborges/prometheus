@@ -10,3 +10,7 @@ bin/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Includes oficiais TOTVS (proprietários) - obter localmente, não versionar
+includes/*.ch
+!includes/u_*.ch
